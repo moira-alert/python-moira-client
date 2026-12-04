@@ -39,6 +39,21 @@ class SubscriptionTest(ModelTest):
         self.assertEqual(False, body_json['ignore_recoverings'])
         self.assertTrue('plotting' in body_json)
         self.assertEqual(False, body_json['any_tags'])
+        self.assertNotIn('mute_on_holidays', body_json)
+
+    def test_update_subscription_with_holiday_muting(self):
+        client = Client(self.api_url)
+        manager = SubscriptionManager(client)
+        response = {'list': [{'id': '1', 'tags': ['cpu'], 'mute_on_holidays': True}]}
+        with patch.object(client, 'get', return_value=response):
+            subscription, = manager.fetch_all()
+
+        with patch.object(client, 'put', return_value={'id': '1'}) as put:
+            subscription.update()
+            self.assertTrue(put.call_args[1]['json']['mute_on_holidays'])
+            subscription.mute_on_holidays = False
+            subscription.update()
+            self.assertNotIn('mute_on_holidays', put.call_args[1]['json'])
 
     def test_fetch_all(self):
         client = Client(self.api_url)

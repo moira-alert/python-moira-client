@@ -118,7 +118,8 @@ class TriggerTest(ModelTest):
             'tags': ['tag'],
             'targets': ['pattern'],
             'warn_value': 0,
-            'error_value': 1
+            'error_value': 1,
+            'mute_on_holidays': True,
         }
 
         with patch.object(client, 'get', side_effect=[state, trigger]) as get_mock:
@@ -126,6 +127,7 @@ class TriggerTest(ModelTest):
 
             self.assertTrue(get_mock.called)
             self.assertEqual(trigger_id, trigger.id)
+            self.assertTrue(trigger.mute_on_holidays)
 
     def test_save_new_trigger(self):
         client = Client(self.api_url)
@@ -283,6 +285,7 @@ class TriggerTest(ModelTest):
             'Name',
             ['tag'],
             ['target'],
+            mute_on_holidays=True,
             warn_for=60,
             warn_keep_firing_for=120,
             error_for=180,
@@ -303,6 +306,7 @@ class TriggerTest(ModelTest):
             'trigger?{}'.format(self.QUERY_PARAM_VALIDATE_FLAG),
         )
 
+        self.assertTrue(put_mock.call_args[1]['json']['mute_on_holidays'])
         self.assertEqual(trigger.warn_for, 60)
         self.assertEqual(trigger.warn_keep_firing_for, 120)
         self.assertEqual(trigger.error_for, 180)
