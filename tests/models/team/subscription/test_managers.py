@@ -37,6 +37,7 @@ class TestTeamSubscriptionManager(ModelTest):
                 "tzOffset": -60,
             },
             "ignore_warnings": False,
+            "mute_on_holidays": True,
             "ignore_recoverings": False,
             "plotting": {
                 "enabled": True,
@@ -84,4 +85,5 @@ class TestTeamSubscriptionManager(ModelTest):
         assert response.sched == self._response_data["sched"]
         assert response.ignore_warnings == self._response_data["ignore_warnings"]
         assert response.ignore_recoverings == self._response_data["ignore_recoverings"]
+        assert response.mute_on_holidays is True
         assert response.plotting == self._response_data["plotting"]

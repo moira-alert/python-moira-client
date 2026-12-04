@@ -43,6 +43,7 @@ class Trigger(Base):
             alone_metrics=None,
             trigger_source=None,
             cluster_id=None,
+            mute_on_holidays=False,
             **kwargs):
         """
 
@@ -60,6 +61,7 @@ class Trigger(Base):
         :param expression: str c-like expression
         :param trigger_type: str trigger type
         :param is_remote: bool use remote storage
+        :param mute_on_holidays: bool suppress trigger events on holidays
         :param mute_new_metrics: bool mute new metrics
         :param alone_metrics: dict with targets of alone metrics
         :param kwargs: additional parameters
@@ -89,6 +91,7 @@ class Trigger(Base):
         self.is_remote = is_remote
         self.trigger_source = trigger_source
         self.cluster_id = cluster_id
+        self.mute_on_holidays = mute_on_holidays
         self.mute_new_metrics = mute_new_metrics
         self.alone_metrics = alone_metrics
 
@@ -170,6 +173,8 @@ class Trigger(Base):
             'alone_metrics': self.alone_metrics,
         }
 
+        if self.mute_on_holidays:
+            data['mute_on_holidays'] = True
         if self.trigger_source:
             data['trigger_source'] = self.trigger_source
         if self.cluster_id:
@@ -558,6 +563,7 @@ class TriggerManager:
             alone_metrics=None,
             trigger_source=None,
             cluster_id=None,
+            mute_on_holidays=False,
             **kwargs
     ):
         """
@@ -579,6 +585,7 @@ class TriggerManager:
         :param expression: str c-like expression
         :param trigger_type: str trigger type
         :param is_remote: bool use remote storage
+        :param mute_on_holidays: bool suppress trigger events on holidays
         :param mute_new_metrics: bool mute new metrics
         :param alone_metrics: dict with targets of alone metrics
         :param kwargs: additional trigger params
@@ -609,6 +616,7 @@ class TriggerManager:
             alone_metrics=alone_metrics,
             trigger_source=trigger_source,
             cluster_id=cluster_id,
+            mute_on_holidays=mute_on_holidays,
             **kwargs
         )
 

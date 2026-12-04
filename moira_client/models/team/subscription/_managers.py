@@ -21,6 +21,9 @@ class TeamSubscriptionManager:
             "plotting": subscription.plotting,
         }
 
+        if subscription.mute_on_holidays:
+            payload["mute_on_holidays"] = True
+
         response = self._client.post(self._full_path(team_id), json=payload)
 
         return Subscription(self._client, **response)

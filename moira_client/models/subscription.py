@@ -4,7 +4,8 @@ from .base import Base
 
 class SubscriptionModel(Base):
     def __init__(self, tags, contacts=None, enabled=None, throttling=None, sched=None,
-                 ignore_warnings=False, ignore_recoverings=False, plotting=None, any_tags=False, **kwargs):
+                 ignore_warnings=False, ignore_recoverings=False, plotting=None, any_tags=False,
+                 mute_on_holidays=False, **kwargs):
         """
         :param tags: list of str tags
         :param contacts: list of contact id's
@@ -14,6 +15,7 @@ class SubscriptionModel(Base):
         :param ignore_warnings: bool ignore warnings
         :param ignore_recoverings: bool ignore recoverings
         :param plotting: dict plotting settings
+        :param mute_on_holidays: bool suppress subscription notifications on holidays
         :param any_tags: bool any tags
         :param kwargs: additional parameters
         """
@@ -24,6 +26,7 @@ class SubscriptionModel(Base):
         self.contacts = contacts
         self.enabled = enabled
         self.any_tags = any_tags
+        self.mute_on_holidays = mute_on_holidays
         self.throttling = throttling
 
         self.sched = sched
@@ -138,7 +141,8 @@ class SubscriptionModel(Base):
 
 class Subscription(SubscriptionModel):
     def __init__(self, client, tags, contacts=None, enabled=None, throttling=None, sched=None,
-                 ignore_warnings=False, ignore_recoverings=False, plotting=None, any_tags=False, **kwargs):
+                 ignore_warnings=False, ignore_recoverings=False, plotting=None, any_tags=False,
+                 mute_on_holidays=False, **kwargs):
         """
         :param client: api client
         :param tags: list of str tags
@@ -149,6 +153,7 @@ class Subscription(SubscriptionModel):
         :param ignore_warnings: bool ignore warnings
         :param ignore_recoverings: bool ignore recoverings
         :param plotting: dict plotting settings
+        :param mute_on_holidays: bool suppress subscription notifications on holidays
         :param any_tags: bool any tags
         :param kwargs: additional parameters
         """
@@ -164,6 +169,7 @@ class Subscription(SubscriptionModel):
             ignore_recoverings=ignore_recoverings,
             plotting=plotting,
             any_tags=any_tags,
+            mute_on_holidays=mute_on_holidays,
             **kwargs,
         )
 
@@ -180,6 +186,9 @@ class Subscription(SubscriptionModel):
             'plotting': self.plotting,
             'team_id': self.team_id,
         }
+
+        if self.mute_on_holidays:
+            data['mute_on_holidays'] = True
 
         if subscription_id:
             data['id'] = subscription_id
@@ -259,7 +268,8 @@ class SubscriptionManager:
         return False
 
     def create(self, tags, contacts=None, enabled=True, throttling=True, sched=None,
-               ignore_warnings=False, ignore_recoverings=False, plotting=None, any_tags=False, **kwargs):
+               ignore_warnings=False, ignore_recoverings=False, plotting=None, any_tags=False,
+               mute_on_holidays=False, **kwargs):
         """
         Create new subscription.
         
@@ -272,6 +282,7 @@ class SubscriptionManager:
         :param ignore_recoverings: bool ignore recoverings
         :param kwargs: additional parameters
         :param plotting: dict plotting settings
+        :param mute_on_holidays: bool suppress subscription notifications on holidays
         :param any_tags: bool any tags
         :return: Subscription
         """
@@ -287,6 +298,7 @@ class SubscriptionManager:
             ignore_recoverings,
             plotting,
             any_tags,
+            mute_on_holidays=mute_on_holidays,
             **kwargs
         )
 
