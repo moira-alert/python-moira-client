@@ -1,3 +1,7 @@
+# 5.2.2
+
+In trigger and subscription model was added mute_on_holidays flag which supress alerts on holidays
+
 # 5.2.1
 
 In trigger model new fields were added: warn_for, warn_keep_firing_for, error_for, error_keep_firing_for
@@ -20,7 +24,7 @@ System tags api support
 
 # 4.3.2
 
-The PATCH method should be used to update a team 
+The PATCH method should be used to update a team
 
 # 4.3.1
 
@@ -83,12 +87,14 @@ Please use sched field for scheduling settings instead.
 - Push only tags create
 
 # 2.6.0
+
 - Add "/setMaintenance" methods #8
 - Set login equal to auth_user by default if last one is specified #9
 - Add "/config" methods #10
 - Add support for changing moira notification state #16
 
 # 2.5.1
+
 - Added ability to subscribe for all triggers without specifying tags (moira-alert/moira#236).
 
 # 2.4
@@ -99,9 +105,10 @@ Please use sched field for scheduling settings instead.
   corresponding methods enable_plotting(theme) and disable_plotting()
 - Added boolean attribute mute_new_metrics to trigger
 - Optimized tag stats methods (stats, fetch_assigned_triggers, fetch_assigned_triggers_by_tags)<br/>
-to return trigger id's instead of triggers to speed up method execution time
+  to return trigger id's instead of triggers to speed up method execution time
 
 # 2.3.5
+
 - Fixed url to update existing subscription
 
 # 2.3.4
@@ -121,10 +128,12 @@ to return trigger id's instead of triggers to speed up method execution time
   is defined.
 
 # 2.1.1
+
 - Allow passing warn_value and error_value for trigger as None when expression is used
 - Fixed case with subscription's schedule with no days selected
 
 # 2.0
+
 - Added custom headers support
 - Added trigger creation by custom id
 - Removed tags extra data addition feature
@@ -132,31 +141,39 @@ to return trigger id's instead of triggers to speed up method execution time
 - Optimized fetch_by_id for large production solutions
 
 # 0.4
+
 - Added fetch_assigned_triggers_by_tags method for Tag entity
 - Fixed trigger existence check. Check equals by casting to sets
 - Fixed trigger delete logic
 
 # 0.3.3
+
 - Fixed contact creation. Explore only current user's contacts
 
 # 0.3.2
+
 - Added basic authorization
 
 # 0.3.1
+
 - Trigger update on save
 - Subscription is_exist method added
 - Contact idempotent creation
 
 # 0.3
+
 - Store id in Trigger after save of existent trigger
 - Add get_id Contact method
 
 # 0.2
+
 - TriggerManager is_exist function added
 - TriggerManager get_non_existent function added
 
 # 0.1.1
+
 - Trigger exist check added
 
 # 0.1
+
 - base functionality (support for models: contact, event, notification, pattern, subscription, tag, trigger)
